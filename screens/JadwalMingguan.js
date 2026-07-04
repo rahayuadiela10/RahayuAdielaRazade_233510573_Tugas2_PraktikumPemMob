@@ -1,8 +1,9 @@
 import React from 'react';
 import { View, Text, StyleSheet, SectionList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 import dataJadwal from '../data/jadwal';
-import { getWarnaMatkul } from '../data/warnaMatkul';
+import { getWarnaMatkul, getIkonMatkul } from '../data/warnaMatkul';
 
 const NAMA_HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 
@@ -29,12 +30,18 @@ function renderSectionHeader({ section }) {
 }
 
 function renderItem({ item }) {
+  const warna = getWarnaMatkul(item.matkul);
   return (
-    <View style={[styles.card, { borderLeftColor: getWarnaMatkul(item.matkul), borderLeftWidth: 5 }]}>
-      <Text style={styles.matkul}>{item.matkul}</Text>
-      <Text style={styles.detail}>
-        {item.ruang} · Pukul {item.jam}
-      </Text>
+    <View style={styles.card}>
+      <View style={[styles.avatar, { backgroundColor: `${warna}20` }]}>
+        <Ionicons name={getIkonMatkul(item.matkul)} size={20} color={warna} />
+      </View>
+      <View style={styles.cardBody}>
+        <Text style={styles.matkul}>{item.matkul}</Text>
+        <Text style={styles.detail}>
+          {item.ruang} · Pukul {item.jam}
+        </Text>
+      </View>
     </View>
   );
 }
@@ -92,20 +99,22 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   sectionHeaderTextToday: { color: '#FFFFFF' },
-  todayBadge: {
-    backgroundColor: '#FFFFFF',
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 999,
-  },
+  todayBadge: { backgroundColor: '#FFFFFF', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999 },
   todayBadgeText: { fontSize: 10, fontWeight: '700', color: '#3B4CCA' },
   card: {
+    flexDirection: 'row',
+    alignItems: 'center',
     backgroundColor: '#FFFFFF',
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 14,
-    borderWidth: 1,
-    borderColor: '#E9EBEF',
+    shadowColor: '#1F2430',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 2,
   },
+  avatar: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
+  cardBody: { flex: 1 },
   matkul: { fontSize: 14, fontWeight: '600', color: '#1F2430', marginBottom: 4 },
   detail: { fontSize: 13, color: '#6B7280' },
 });

@@ -1,6 +1,3 @@
-// Data statis mata kuliah semester ini
-// Dipakai di halaman Ringkasan Matkul dengan .map()
-
 const dataMatkul = [
   {
     id: 'MK001',
